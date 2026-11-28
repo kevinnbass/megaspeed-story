@@ -1,0 +1,3 @@
+Inter and Inter Display: Copyright (c) The Inter Project Authors.
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+The .woff2 files here are subsets of those fonts (Latin text, digits and punctuation only).

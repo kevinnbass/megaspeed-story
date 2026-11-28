@@ -2,7 +2,7 @@
 
 **Fourteen slides on Megaspeed International, the Singapore company that the U.S. Commerce Department put on its Entity List with effect from November 23, 2026. The story to November 26, 2026.**
 
-- On a wide screen: https://kevinnbass.github.io/megaspeed-story/ (one slide a view; flip with the arrow keys)
+- On a wide screen: https://kevinnbass.github.io/megaspeed-story/ (one slide a screen; scroll, or use the arrow keys)
 - On a phone: https://kevinnbass.github.io/megaspeed-story/m/ (the same 14 slides drawn for a narrow screen)
 
 [![Singapore’s Megaspeed is on the Entity List, and no document shows its chips reached mainland China.](slides/01.desktop.png)](https://kevinnbass.github.io/megaspeed-story/)
@@ -50,9 +50,9 @@ They were drafted with AI models from that account, which is tied to saved copie
 
 ## What is here
 
-- `index.html` and `m/index.html`: the two pages.
-- `slides/`: the 14 slides as pictures, each in a wide and a narrow drawing.
-- `assets/`: the pages’ stylesheet, script and typeface files.
+- `index.html` and `m/index.html`: the two pages. Each holds the 14 slides as live pages, its stylesheet and its script.
+- `slides/`: the 14 slides as pictures, each in a wide and a narrow drawing (shown where scripts are off).
+- `assets/fonts/`: the typeface files.
 
 ## Licence
 
