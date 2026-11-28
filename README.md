@@ -1,0 +1,59 @@
+# The Megaspeed story
+
+**Fourteen slides on Megaspeed International, the Singapore company that the U.S. Commerce Department put on its Entity List with effect from November 23, 2026. The story to November 26, 2026.**
+
+- On a wide screen: https://kevinnbass.github.io/megaspeed-story/ (one slide a view; flip with the arrow keys)
+- On a phone: https://kevinnbass.github.io/megaspeed-story/m/ (the same 14 slides drawn for a narrow screen)
+
+[![Singapore’s Megaspeed is on the Entity List, and no document shows its chips reached mainland China.](slides/01.desktop.png)](https://kevinnbass.github.io/megaspeed-story/)
+
+Slide 1 gives the answer at once. Slides 2 to 13 tell the story in order. Slide 14 is a map of who is linked to whom, and of what each link rests on.
+
+## What nobody has shown
+
+No public document shows that chips sold to Megaspeed reached mainland China, and nobody has shown who ultimately controls Swiftdata, Megaspeed’s owner. Megaspeed denies wrongdoing.
+
+## The 14 slides
+
+**The answer at once**
+
+1. [Singapore’s Megaspeed is on the Entity List, and no document shows its chips reached mainland China.](https://kevinnbass.github.io/megaspeed-story/#s1)
+
+**The story in order**
+
+2. [Singapore’s Megaspeed went from a games subsidiary to the U.S. Entity List.](https://kevinnbass.github.io/megaspeed-story/#s2)
+3. [Nvidia’s cloud partner offer followed Alice Huang’s departure from Megaspeed’s board.](https://kevinnbass.github.io/megaspeed-story/#s3)
+4. [Megaspeed’s assets surged to US$2.98 billion, and its accounts left depositors unnamed.](https://kevinnbass.github.io/megaspeed-story/#s4)
+5. [Speedmatrix bought most of its chips from Aivres, Tripwire reported.](https://kevinnbass.github.io/megaspeed-story/#s5)
+6. [The United States and Singapore opened separate inquiries into Megaspeed.](https://kevinnbass.github.io/megaspeed-story/#s6)
+7. [Nvidia’s board accepted Jensen Huang’s resignation after the intelligence story broke.](https://kevinnbass.github.io/megaspeed-story/#s7)
+8. [The account rates Bessent’s suggestion that Nvidia pressed sales to raise earnings as unsupported.](https://kevinnbass.github.io/megaspeed-story/#s8)
+9. [Washington tightened controls on chips used for remote computing abroad.](https://kevinnbass.github.io/megaspeed-story/#s9)
+10. [Nvidia reinstated Jensen Huang while its own investigation continued.](https://kevinnbass.github.io/megaspeed-story/#s10)
+11. [Washington listed Megaspeed and six others over what it called a significant risk.](https://kevinnbass.github.io/megaspeed-story/#s11)
+12. [No public document shows that chips sold to Megaspeed reached mainland China.](https://kevinnbass.github.io/megaspeed-story/#s12)
+13. [Congress scheduled interviews and a public hearing on export controls.](https://kevinnbass.github.io/megaspeed-story/#s13)
+
+**The map: what rests on what**
+
+14. [Nobody has shown who ultimately controls Swiftdata or whether chips sold to Megaspeed reached mainland China.](https://kevinnbass.github.io/megaspeed-story/#s14)
+
+## How to read the slides
+
+- A filled mark or a solid line rests on a document or a named statement.
+- An open mark or a dashed line rests on a press report. Where a report cites unnamed sources, the slide says so.
+- Each slide ends with a line such as “In the account: 0.2, point 8”. The account is the longer written record these slides were made from, and the line names the part of it a slide rests on. The account is not yet published.
+
+## How the slides were made
+
+They were drafted with AI models from that account, which is tied to saved copies of public documents and press reports. They may be corrected; this repository’s history will show each correction. To report a fault, open an issue here.
+
+## What is here
+
+- `index.html` and `m/index.html`: the two pages.
+- `slides/`: the 14 slides as pictures, each in a wide and a narrow drawing.
+- `assets/`: the pages’ stylesheet, script and typeface files.
+
+## Licence
+
+Slides and text: CC BY 4.0. The pages’ stylesheet and script: MIT. See `LICENSE.md`, which also says what is not ours to license.
