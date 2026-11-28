@@ -42,7 +42,18 @@ No public document shows that chips sold to Megaspeed reached mainland China, an
 
 - A filled mark or a solid line rests on a document or a named statement.
 - An open mark or a dashed line rests on a press report. Where a report cites unnamed sources, the slide says so.
-- Each slide ends with a line such as “In the account: 0.2, point 8”. The account is the longer written record these slides were made from, and the line names the part of it a slide rests on. The account is not yet published.
+- Each slide ends with a line such as “In the account: 0.2, point 8”. The account is the longer written record these slides were made from, and the line names the part of it a slide rests on.
+
+## Check it yourself
+
+Every sentence on the slides can be traced from this repository to the page it rests on, and the two pages can be built again from the files here. `REPRODUCE.md` gives the steps.
+
+- `data/sentences.tsv`: every sentence, label and number the 14 slides print (513 rows), each with the passage of the account it was written from and the numbered facts behind it.
+- `data/sources.tsv`: for each of those 387 numbered facts, the words of the page it rests on, the page’s address and date, whether it is a document, a named statement or a press report, and when the copy that was read was saved, with its sha256 (845 rows, 611 pages). `data/README.md` explains the columns.
+- `src/`: each slide as a page of its own (`src/slides/`) and the slides’ words as data (`src/deck.json`).
+- `build/build.py` writes `index.html`, `m/index.html` and this README from `src/`; on an unchanged checkout it writes the same bytes. `build/check.py` opens the built pages in a browser and compares every slide with its source page. `build/render.py` draws the pictures under `slides/`.
+
+**What is not here, and why.** The saved copies of the pages themselves: news reports belong to their publishers, so the table gives each page’s address and the fingerprint of the copy that was read. The account as a whole: `data/sentences.tsv` quotes the passage behind each sentence; the full account is not yet published.
 
 ## How the slides were made
 
@@ -52,8 +63,9 @@ They were drafted with AI models from that account, which is tied to saved copie
 
 - `index.html` and `m/index.html`: the two pages. Each holds the 14 slides as live pages, its stylesheet and its script.
 - `slides/`: the 14 slides as pictures, each in a wide and a narrow drawing (shown where scripts are off).
+- `src/`, `build/`, `data/`, `REPRODUCE.md`: the slides’ source pages, the scripts that build and check the site, and the tables of sources, as above.
 - `assets/fonts/`: the typeface files.
 
 ## Licence
 
-Slides and text: CC BY 4.0. The pages’ stylesheet and script: MIT. See `LICENSE.md`, which also says what is not ours to license.
+Slides, text and tables: CC BY 4.0. The pages’ stylesheet and script and the scripts under `build/`: MIT. See `LICENSE.md`, which also says what is not ours to license.

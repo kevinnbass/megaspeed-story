@@ -1,0 +1,482 @@
+{
+ "title": "The Megaspeed story",
+ "as_of": "November 26, 2026",
+ "note": "The words of the 14 slides, in order. \"printed\" lists what the wide drawing of a slide must print, and build/build.py stops if a line of it is missing from src/slides. The slide pages themselves are under src/slides.",
+ "slides": [
+  {
+   "i": 1,
+   "part": "answer",
+   "headline": "Singapore’s Megaspeed is on the Entity List, and no document shows its chips reached mainland China.",
+   "kicker": "The Megaspeed story",
+   "deck": "Megaspeed International is a Singapore company that began as the overseas arm of the Chinese games company 7Road.",
+   "story": [
+    "The Commerce Department put Megaspeed on its Entity List, which requires licences for covered exports.",
+    "Megaspeed’s accounts show its assets rose from US$32.89 million to US$2.98 billion between the ends of 2023 and 2024.",
+    "Nvidia’s letter offered Megaspeed membership in its cloud partner programme at Preferred level.",
+    "No document shows who ultimately controls Swiftdata, Megaspeed’s owner."
+   ],
+   "next": "",
+   "leaves_out": "What Nvidia knew when it approved the sales.",
+   "numbers": [
+    [
+     "US$2.98bn",
+     "Megaspeed assets at end-2024"
+    ],
+    [
+     "Nov 23, 2026",
+     "Entity List entry took effect"
+    ]
+   ],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Singapore’s Megaspeed is on the Entity List, and no document shows its chips reached mainland China.",
+    "Megaspeed International is a Singapore company that began as the overseas arm of the Chinese games company 7Road.",
+    "The Commerce Department put Megaspeed on its Entity List, which requires licences for covered exports.",
+    "Megaspeed’s accounts show its assets rose from US$32.89 million to US$2.98 billion between the ends of 2023 and 2024.",
+    "Nvidia’s letter offered Megaspeed membership in its cloud partner programme at Preferred level.",
+    "No document shows who ultimately controls Swiftdata, Megaspeed’s owner.",
+    "What Nvidia knew when it approved the sales.",
+    "US$2.98bn",
+    "Megaspeed assets at end-2024",
+    "Nov 23, 2026",
+    "Entity List entry took effect"
+   ]
+  },
+  {
+   "i": 2,
+   "part": "story",
+   "headline": "Singapore’s Megaspeed went from a games subsidiary to the U.S. Entity List.",
+   "kicker": "The Megaspeed story",
+   "deck": "The Singapore company began as the overseas arm of a Chinese games company.",
+   "story": [
+    "7Road’s annual report lists the Singapore subsidiary under publication of online games.",
+    "Megaspeed’s standalone accounts put year-end assets at US$32.89 million in 2023 and US$2.98 billion in 2024.",
+    "The Entity List is the U.S. Commerce Department’s list of foreign parties to whom exports need a licence."
+   ],
+   "next": "How did a games subsidiary become an Nvidia cloud partner?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Singapore’s Megaspeed went from a games subsidiary to the U.S. Entity List.",
+    "The Singapore company began as the overseas arm of a Chinese games company.",
+    "7Road’s annual report lists the Singapore subsidiary under publication of online games.",
+    "Megaspeed’s standalone accounts put year-end assets at US$32.89 million in 2023 and US$2.98 billion in 2024.",
+    "The Entity List is the U.S. Commerce Department’s list of foreign parties to whom exports need a licence.",
+    "How did a games subsidiary become an Nvidia cloud partner?"
+   ]
+  },
+  {
+   "i": 3,
+   "part": "story",
+   "headline": "Nvidia’s cloud partner offer followed Alice Huang’s departure from Megaspeed’s board.",
+   "kicker": "Before the story broke",
+   "deck": "The chipmaker’s offer was at its “Preferred” level.",
+   "story": [
+    "Corporate records cited by Business Insider place Alice Huang’s appointment on the day the shares passed to her company.",
+    "C4ADS traced the shares to Swiftdata, a Singapore company, in two steps.",
+    "The offer required signed documents, and Megaspeed’s signed agreement is not public.",
+    "Who ultimately controls Swiftdata is still unknown."
+   ],
+   "next": "Whose deposits did Megaspeed receive?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Nvidia’s cloud partner offer followed Alice Huang’s departure from Megaspeed’s board.",
+    "The chipmaker’s offer was at its “Preferred” level.",
+    "Corporate records cited by Business Insider place Alice Huang’s appointment on the day the shares passed to her company.",
+    "C4ADS traced the shares to Swiftdata, a Singapore company, in two steps.",
+    "The offer required signed documents, and Megaspeed’s signed agreement is not public.",
+    "Who ultimately controls Swiftdata is still unknown.",
+    "Whose deposits did Megaspeed receive?"
+   ]
+  },
+  {
+   "i": 4,
+   "part": "story",
+   "headline": "Megaspeed’s assets surged to US$2.98 billion, and its accounts left depositors unnamed.",
+   "kicker": "Before the story broke",
+   "deck": "The Singapore parent’s accounts show a jump in both assets and refundable deposits.",
+   "story": [
+    "The accounts show that subsidiaries owed most of the parent’s year-end assets in 2024.",
+    "Bloomberg reported a prepayment of up to nearly US$474 million from Apex, an Alibaba subsidiary, citing Singapore corporate records.",
+    "Whether Alibaba also paid the unnamed deposits is unshown."
+   ],
+   "next": "Who supplied the chips Megaspeed bought?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Megaspeed’s assets surged to US$2.98 billion, and its accounts left depositors unnamed.",
+    "The Singapore parent’s accounts show a jump in both assets and refundable deposits.",
+    "The accounts show that subsidiaries owed most of the parent’s year-end assets in 2024.",
+    "Bloomberg reported a prepayment of up to nearly US$474 million from Apex, an Alibaba subsidiary, citing Singapore corporate records.",
+    "Whether Alibaba also paid the unnamed deposits is unshown.",
+    "Who supplied the chips Megaspeed bought?"
+   ]
+  },
+  {
+   "i": 5,
+   "part": "story",
+   "headline": "Speedmatrix bought most of its chips from Aivres, Tripwire reported.",
+   "kicker": "Before the story broke",
+   "deck": "The accounts describe chip purchases in Malaysia and server hosting in Indonesia.",
+   "story": [
+    "Bloomberg reported that Megaspeed imported at least US$4.6 billion of Nvidia hardware from 2023 to November 2025, citing Malaysian and Indonesian customs records.",
+    "MettaDC said it hosted servers for Megaspeed’s Indonesian subsidiary.",
+    "The accounts of purchases and hosting do not establish where the chips ended up."
+   ],
+   "next": "What were U.S. and Singapore investigators looking into?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Speedmatrix bought most of its chips from Aivres, Tripwire reported.",
+    "The accounts describe chip purchases in Malaysia and server hosting in Indonesia.",
+    "Bloomberg reported that Megaspeed imported at least US$4.6 billion of Nvidia hardware from 2023 to November 2025, citing Malaysian and Indonesian customs records.",
+    "MettaDC said it hosted servers for Megaspeed’s Indonesian subsidiary.",
+    "The accounts of purchases and hosting do not establish where the chips ended up.",
+    "What were U.S. and Singapore investigators looking into?"
+   ]
+  },
+  {
+   "i": 6,
+   "part": "story",
+   "headline": "The United States and Singapore opened separate inquiries into Megaspeed.",
+   "kicker": "Before the story broke",
+   "deck": "U.S. Commerce examined possible export violations, while Singapore examined possible false declarations about server purchases.",
+   "story": [
+    "The U.S. Justice Department took the lead in the criminal investigation after a post-shipment check at Megaspeed.",
+    "Singapore’s Ministry of Home Affairs said police found insufficient evidence of an offence by Alice Huang over the declarations.",
+    "Singapore’s investigation of Megaspeed continued."
+   ],
+   "next": "What brought Nvidia’s chief executive into the story?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "The United States and Singapore opened separate inquiries into Megaspeed.",
+    "U.S. Commerce examined possible export violations, while Singapore examined possible false declarations about server purchases.",
+    "The U.S. Justice Department took the lead in the criminal investigation after a post-shipment check at Megaspeed.",
+    "Singapore’s Ministry of Home Affairs said police found insufficient evidence of an offence by Alice Huang over the declarations.",
+    "Singapore’s investigation of Megaspeed continued.",
+    "What brought Nvidia’s chief executive into the story?"
+   ]
+  },
+  {
+   "i": 7,
+   "part": "story",
+   "headline": "Nvidia’s board accepted Jensen Huang’s resignation after the intelligence story broke.",
+   "kicker": "October 29 to November 16",
+   "deck": "The New York Times reported, citing unnamed sources, that U.S. intelligence officials concluded former Megaspeed executive Alice Huang was passing information to Beijing.",
+   "story": [
+    "Jensen Huang told Bloomberg the government had told him nothing of its suspicions about Alice Huang.",
+    "The board made finance chief Colette Kress interim chief executive and made Harvey C. Jones chair.",
+    "U.S. Attorney General Todd Blanche said he and the FBI director had reached no conclusion on the allegation about Alice Huang."
+   ],
+   "next": "What did the Treasury Secretary want Nvidia to answer?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Nvidia’s board accepted Jensen Huang’s resignation after the intelligence story broke.",
+    "The New York Times reported, citing unnamed sources, that U.S. intelligence officials concluded former Megaspeed executive Alice Huang was passing information to Beijing.",
+    "Jensen Huang told Bloomberg the government had told him nothing of its suspicions about Alice Huang.",
+    "The board made finance chief Colette Kress interim chief executive and made Harvey C. Jones chair.",
+    "U.S. Attorney General Todd Blanche said he and the FBI director had reached no conclusion on the allegation about Alice Huang.",
+    "What did the Treasury Secretary want Nvidia to answer?"
+   ]
+  },
+  {
+   "i": 8,
+   "part": "story",
+   "headline": "The account rates Bessent’s suggestion that Nvidia pressed sales to raise earnings as unsupported.",
+   "kicker": "October 29 to November 16",
+   "deck": "Treasury Secretary Scott Bessent asked whether Nvidia had pressed “seemingly illicit sales” to raise revenue.",
+   "story": [
+    "Bessent demanded answers from Nvidia’s board and outside counsel within ten days.",
+    "The fiscal 2025 cash bonus did depend on revenue.",
+    "Sales on the scale of Megaspeed’s could not have changed the payout."
+   ],
+   "next": "How did Washington tighten export controls?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "The account rates Bessent’s suggestion that Nvidia pressed sales to raise earnings as unsupported.",
+    "Treasury Secretary Scott Bessent asked whether Nvidia had pressed “seemingly illicit sales” to raise revenue.",
+    "Bessent demanded answers from Nvidia’s board and outside counsel within ten days.",
+    "The fiscal 2025 cash bonus did depend on revenue.",
+    "Sales on the scale of Megaspeed’s could not have changed the payout.",
+    "How did Washington tighten export controls?"
+   ]
+  },
+  {
+   "i": 9,
+   "part": "story",
+   "headline": "Washington tightened controls on chips used for remote computing abroad.",
+   "kicker": "October 29 to November 16",
+   "deck": "Commerce announced the rule November 16, with effect from November 19.",
+   "story": [
+    "The licence requirement turns on what suppliers know about the equipment’s end use.",
+    "The export bureau says its 2023 controls already covered some overseas data centres with Chinese companies as their main remote users.",
+    "Commerce and Justice also confirmed a criminal investigation of Megaspeed."
+   ],
+   "next": "Would Nvidia bring its chief executive back?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Washington tightened controls on chips used for remote computing abroad.",
+    "Commerce announced the rule November 16, with effect from November 19.",
+    "The licence requirement turns on what suppliers know about the equipment’s end use.",
+    "The export bureau says its 2023 controls already covered some overseas data centres with Chinese companies as their main remote users.",
+    "Commerce and Justice also confirmed a criminal investigation of Megaspeed.",
+    "Would Nvidia bring its chief executive back?"
+   ]
+  },
+  {
+   "i": 10,
+   "part": "story",
+   "headline": "Nvidia reinstated Jensen Huang while its own investigation continued.",
+   "kicker": "November 17 to 26",
+   "deck": "The board reversed its stated position after receiving input from senior U.S. officials, Nvidia said.",
+   "story": [
+    "The record leaves open what senior U.S. officials told the board.",
+    "The board voted unanimously to bring him back.",
+    "That morning, Bessent said he still did not have the answers he had asked for."
+   ],
+   "next": "What did Washington do about Megaspeed itself?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Nvidia reinstated Jensen Huang while its own investigation continued.",
+    "The board reversed its stated position after receiving input from senior U.S. officials, Nvidia said.",
+    "The record leaves open what senior U.S. officials told the board.",
+    "The board voted unanimously to bring him back.",
+    "That morning, Bessent said he still did not have the answers he had asked for.",
+    "What did Washington do about Megaspeed itself?"
+   ]
+  },
+  {
+   "i": 11,
+   "part": "story",
+   "headline": "Washington listed Megaspeed and six others over what it called a significant risk.",
+   "kicker": "November 17 to 26",
+   "deck": "The U.S. rule, effective November 23, 2026, cites a risk that chips could reach unauthorised uses or users.",
+   "story": [
+    "The rule requires licences for items subject to U.S. export controls.",
+    "Applications face a “presumption of denial”.",
+    "The rule states no finding that any chip was diverted.",
+    "President Trump said Commerce Secretary Howard Lutnick may have delayed the listing."
+   ],
+   "next": "Did equipment supplied through Megaspeed physically reach mainland China?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Washington listed Megaspeed and six others over what it called a significant risk.",
+    "The U.S. rule, effective November 23, 2026, cites a risk that chips could reach unauthorised uses or users.",
+    "The rule requires licences for items subject to U.S. export controls.",
+    "Applications face a “presumption of denial”.",
+    "The rule states no finding that any chip was diverted.",
+    "President Trump said Commerce Secretary Howard Lutnick may have delayed the listing.",
+    "Did equipment supplied through Megaspeed physically reach mainland China?"
+   ]
+  },
+  {
+   "i": 12,
+   "part": "story",
+   "headline": "No public document shows that chips sold to Megaspeed reached mainland China.",
+   "kicker": "What nobody has shown",
+   "deck": "The listing rule states a risk, and the joint statement confirms an investigation.",
+   "story": [
+    "Megaspeed denies wrongdoing.",
+    "The record also leaves open who ultimately controls Swiftdata and what Nvidia knew when it approved the sales.",
+    "No reply to the Treasury Secretary’s demand has been published."
+   ],
+   "next": "Which congressional appearances were confirmed?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "No public document shows that chips sold to Megaspeed reached mainland China.",
+    "The listing rule states a risk, and the joint statement confirms an investigation.",
+    "Megaspeed denies wrongdoing.",
+    "The record also leaves open who ultimately controls Swiftdata and what Nvidia knew when it approved the sales.",
+    "No reply to the Treasury Secretary’s demand has been published.",
+    "Which congressional appearances were confirmed?"
+   ]
+  },
+  {
+   "i": 13,
+   "part": "story",
+   "headline": "Congress scheduled interviews and a public hearing on export controls.",
+   "kicker": "What comes next",
+   "deck": "As of November 26, 2026, Megaspeed was listed, and the U.S. and Singapore investigations remained open.",
+   "story": [
+    "House committees scheduled closed interviews with Jensen Huang and Nvidia’s general counsel, Tim Teter.",
+    "Under the listing rule, qualifying shipments en route on November 23 may be completed through December 23.",
+    "Nvidia’s board investigation has no announced end date."
+   ],
+   "next": "What will Congress learn about Nvidia’s export controls?",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [],
+   "extra": [],
+   "printed": [
+    "Congress scheduled interviews and a public hearing on export controls.",
+    "As of November 26, 2026, Megaspeed was listed, and the U.S. and Singapore investigations remained open.",
+    "House committees scheduled closed interviews with Jensen Huang and Nvidia’s general counsel, Tim Teter.",
+    "Under the listing rule, qualifying shipments en route on November 23 may be completed through December 23.",
+    "Nvidia’s board investigation has no announced end date.",
+    "What will Congress learn about Nvidia’s export controls?"
+   ]
+  },
+  {
+   "i": 14,
+   "part": "map",
+   "headline": "Nobody has shown who ultimately controls Swiftdata or whether chips sold to Megaspeed reached mainland China.",
+   "kicker": "",
+   "deck": "A map of the people, companies and authorities in the story and the links between them.",
+   "story": [],
+   "next": "",
+   "leaves_out": "",
+   "numbers": [],
+   "names": [
+    [
+     "7Road",
+     "Chinese games company"
+    ],
+    [
+     "7Road International HK",
+     "Hong Kong unit"
+    ],
+    [
+     "Alice Huang",
+     "Former managing director"
+    ],
+    [
+     "Huang Le Limited",
+     "Alice Huang’s company"
+    ],
+    [
+     "Tan Yong Pong",
+     "Megaspeed chair and CEO"
+    ],
+    [
+     "Swiftdata",
+     "Megaspeed’s owner"
+    ],
+    [
+     "Megaspeed",
+     "Singapore company"
+    ],
+    [
+     "Apex",
+     "Alibaba’s Singapore subsidiary"
+    ],
+    [
+     "Alibaba",
+     "Chinese technology company"
+    ],
+    [
+     "Nvidia",
+     "Chip designer"
+    ],
+    [
+     "Jensen Huang",
+     "Nvidia’s chief executive"
+    ],
+    [
+     "Scott Bessent",
+     "U.S. Treasury Secretary"
+    ],
+    [
+     "Senate Banking",
+     "U.S. Senate committee"
+    ],
+    [
+     "Speedmatrix",
+     "Megaspeed’s Malaysian subsidiary"
+    ],
+    [
+     "PT Megaspeed International",
+     "Megaspeed’s Indonesian subsidiary"
+    ],
+    [
+     "MSFusion",
+     "Listed under Malaysia"
+    ],
+    [
+     "Aivres",
+     "U.S. server maker"
+    ],
+    [
+     "Kaytus Systems",
+     "Singapore server company"
+    ],
+    [
+     "Giga Computing",
+     "Gigabyte subsidiary"
+    ],
+    [
+     "YTL",
+     "Data centre in Johor, Malaysia"
+    ],
+    [
+     "Singapore police and customs",
+     "Independent inquiry"
+    ],
+    [
+     "U.S. Commerce",
+     "Export controls"
+    ],
+    [
+     "U.S. Justice",
+     "Criminal investigation"
+    ],
+    [
+     "Entity List",
+     "Exports require a licence"
+    ],
+    [
+     "Refundable deposits",
+     "Providers unnamed"
+    ],
+    [
+     "Megaspeed (Thailand)",
+     "Listed under Thailand"
+    ]
+   ],
+   "extra": [
+    "Solid line and filled mark: document or named statement. Dashed line and open mark: press report.",
+    "Each link drawn is counted by the evidence it rests on. 33 on the record, 1 from a press report.",
+    "Open questions: Who ultimately controls Swiftdata? Did chips sold to Megaspeed reach mainland China?"
+   ],
+   "printed": [
+    "Nobody has shown who ultimately controls Swiftdata or whether chips sold to Megaspeed reached mainland China.",
+    "Each link drawn is counted by the evidence it rests on.",
+    "33 on the record, 1 from a press report.",
+    "Who ultimately controls Swiftdata?",
+    "Did chips sold to Megaspeed reach mainland China?",
+    "Solid line and filled mark · Document or named statement",
+    "Dashed line and open mark · Press report"
+   ]
+  }
+ ]
+}
