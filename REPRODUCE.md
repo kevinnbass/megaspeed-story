@@ -1,6 +1,6 @@
 # Check and rebuild this site
 
-Three things can be checked from this repository. None needs an account or a key.
+Four things can be checked from this repository. None needs an account or a key.
 
 ## 1. Trace a sentence to the page it rests on (no tools needed)
 
@@ -20,7 +20,8 @@ Three things can be checked from this repository. None needs an account or a key
     python3 build/build.py
     git status --short
 
-The last command prints nothing: the builder wrote `index.html`, `m/index.html`, `README.md` and `LICENSE.md` again, byte for byte,
+The last command prints nothing: the builder wrote `index.html`, `m/index.html`, `README.md`, `LICENSE.md` and the account's two
+pages (`account/index.html`, `account/facts.html`) again, byte for byte,
 from the slide pages under `src/slides/`, the slides' words in `src/deck.json` and the row counts of the tables under `data/`.
 
 To see one slide alone, serve the folder (`python3 -m http.server`) and open `src/slides/03.desktop.html` there; opened straight
@@ -46,11 +47,23 @@ six slides' entrances.
 `python3 build/render.py` draws the 28 pictures under `slides/` again (what a browser without scripts is shown). Another
 machine's browser may write other bytes for the same picture.
 
+## 4. Check Part 0 of the account (no tools needed)
+
+`account/PART0.md` is the account's short part, word for word, under a note on what is and is not published. On the site it is
+https://kevinnbass.github.io/megaspeed-story/account/ .
+
+1. A statement ends with fact numbers in square brackets. Look each up in `account/facts.tsv` (column `fact_id`) or on the site's
+   page of facts: the words of the page it rests on, the page's address, and the time and sha256 of the copy that was read.
+2. A lower-case name such as `ms-gf-fr-2026-23999-entity-list-additions` is a saved copy the account read itself. Look it up in
+   `account/saved_pages.tsv` (column `saved_page`): the address, when and how it was saved, its size and sha256. On the site the
+   name links to the address.
+3. A table the account names (`nvda_insider_forms_all.tsv` and the others) is under `account/tables/`; each row names its filing.
+
 ## What cannot be rebuilt from here
 
 - **The saved copies of the pages.** News reports belong to their publishers, so `data/sources.tsv` gives each page's address,
   the words relied on, and the fingerprint and time of the copy that was read.
-- **The account as a whole.** `data/sentences.tsv` quotes the passage of the account behind each sentence; the full account is
-  not yet published.
+- **The account beyond Part 0.** Part 0 is in `account/` (see 4). Parts 1 to 5, the appendices and the supplement are not yet
+  published; `data/sentences.tsv` quotes the passage of the account behind each sentence.
 - **The drafting.** The slides were drafted with AI models from the account, and that step is not a script that can be run
   again. What can be checked is its result: every sentence against its passage and its pages, as in 1.

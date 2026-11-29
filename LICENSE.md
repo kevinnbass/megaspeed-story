@@ -36,7 +36,9 @@ such. The slides are drafts made with AI models and may be corrected; the reposi
   authors and speakers. They are quoted so that a reader can see who said what.
 - The words of pages quoted in `data/sources.tsv` belong to their publishers, authors and speakers. They are quoted, briefly, so
   that a reader can find the passage a statement rests on. The passages of the account quoted in `data/sentences.tsv` are ours
-  and fall under 2.
+  and fall under 2. So does the text of the account under `account/`, except the words it quotes; the page words in
+  `account/facts.tsv` are quoted, briefly, as in `data/sources.tsv`, and the rows of the tables under `account/tables/` are read
+  from public filings.
 - Names and marks of companies and organisations belong to their owners.
 - The typeface files under `assets/fonts/` are subsets (Latin text, digits and punctuation) of Inter and Inter
   Display, by The Inter Project Authors, under the SIL Open Font License 1.1 (https://openfontlicense.org).

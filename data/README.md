@@ -16,8 +16,9 @@ One row for every sentence, label, date and number the 14 slides print.
 | `account_passage` | the passage of the account the words were written from; several passages are separated by “ \| ” |
 | `facts` | the numbers of the facts behind the passage, separated by spaces; each is a `fact_id` in sources.tsv |
 
-The account is the longer written record the slides were made from. It is not yet published as a whole; this column quotes the
-passages the slides rest on. The slides were made from the account as it stood on November 27, 2026; on November 28 every quoted
+The account is the longer written record the slides were made from. Its short part, Part 0, is published in `account/` (with the
+facts it cites); Parts 1 to 5, its appendices and its supplement are not yet published, and this column quotes the passages the
+slides rest on. The slides were made from the account as it stood on November 27, 2026; on November 28 every quoted
 passage was tested against the account as corrected since, and all still stood.
 
 ## sources.tsv (845 rows, 387 facts, 611 pages)

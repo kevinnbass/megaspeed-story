@@ -8,7 +8,8 @@ Run it from anywhere; it works on the repository it sits in. Python 3.9 or later
 
 It reads   src/deck.json (the slides' words, in order) and src/slides/NN.desktop.html and NN.phone.html (each slide as a page of
            its own, in a wide and a narrow drawing), the sizes of the pictures under slides/, and the row counts of data/*.tsv.
-It writes  index.html, m/index.html (the same page held to the narrow drawing), README.md, LICENSE.md, assets/fonts/OFL-NOTICE.txt.
+It writes  index.html, m/index.html (the same page held to the narrow drawing), README.md, LICENSE.md, assets/fonts/OFL-NOTICE.txt,
+           and, from the files in account/, the account's two pages account/index.html and account/facts.html (build/account.py).
            On an unchanged checkout it writes the bytes that are already there: "git status" stays clean. That is the test.
 
 How the pages work. Every slide page is placed, markup and stylesheet, in a shadow root, so one slide's stylesheet cannot touch
@@ -542,16 +543,16 @@ ABOUT = [
     ('p', '<b>“In the account”.</b> Each slide ends with a line such as “In the account: 0.2, point 8”. The account is the '
           'longer written record these slides were made from, and the line names the part of it a slide rests on. '
           'The repository lists, for every sentence on the slides, the passage of the account it was written from and the pages '
-          'that passage rests on.'),
+          'that passage rests on. The account’s short part, Part 0, is published: <a href="%saccount/">read it</a>.'),
     ('p', '<b>How the slides were made.</b> They were drafted with AI models from that account, which is tied to saved copies '
           'of public documents and press reports. They may be corrected; the repository’s history will show each correction.'),
 ]
 
 
-def about_html():
+def about_html(up=''):
     out = ['<section class="col about"><h2>About these slides</h2>']
     for kind, txt in ABOUT:
-        if kind == 'p': out.append(f'<p>{txt}</p>')
+        if kind == 'p': out.append(f'<p>{txt % up if "%saccount/" in txt else txt}</p>')
         else:
             out.append('<p><b>How to read the marks.</b></p><ul class="marks">'
                        f'<li>{mark(True, False)}<span>A filled mark or a solid line rests on a document or a named statement.</span></li>'
@@ -615,7 +616,7 @@ def page(slides, phone_page):
               '<button type="button" class="menu">Contents</button></nav>\n'
               '<p id="hint" aria-hidden="true">Scroll, or use the arrow keys</p>\n')
     sheet = ('<div id="toc" role="dialog" aria-label="Contents and about"><button type="button" class="x" aria-label="Close">×</button>\n'
-             + contents_html(slides) + '\n' + about_html() + '\n' + text_html(slides) + '\n'
+             + contents_html(slides) + '\n' + about_html(up) + '\n' + text_html(slides) + '\n'
              f'<footer class="end"><p>Slides and text: <a href="{CC_URL}" rel="license noopener">CC BY 4.0</a>. Quoted words, names and marks belong to their owners.</p>'
              f'<p>Corrections, the sources of every sentence and the files that build this page: <a href="{REPO_URL}" rel="noopener">the repository</a>. {other}.</p></footer>\n</div>\n')
     return (head + '<body data-step="0">\n' + chrome + '<main>\n' + '\n'.join(slide_html(s, phone_page) for s in slides) + '\n</main>\n'
@@ -660,7 +661,9 @@ such. The slides are drafts made with AI models and may be corrected; the reposi
   authors and speakers. They are quoted so that a reader can see who said what.
 - The words of pages quoted in `data/sources.tsv` belong to their publishers, authors and speakers. They are quoted, briefly, so
   that a reader can find the passage a statement rests on. The passages of the account quoted in `data/sentences.tsv` are ours
-  and fall under 2.
+  and fall under 2. So does the text of the account under `account/`, except the words it quotes; the page words in
+  `account/facts.tsv` are quoted, briefly, as in `data/sources.tsv`, and the rows of the tables under `account/tables/` are read
+  from public filings.
 - Names and marks of companies and organisations belong to their owners.
 - The typeface files under `assets/fonts/` are subsets (Latin text, digits and punctuation) of Inter and Inter
   Display, by The Inter Project Authors, under the SIL Open Font License 1.1 ({OFL_URL}).
@@ -694,12 +697,19 @@ def readme(slides, c):
           f'- `data/sources.tsv`: for each of those {c["facts"]:,} numbered facts, the words of the page it rests on, the page’s address and date, whether it is a document, a named statement or a press report, and when the copy that was read was saved, with its sha256 ({c["sources"]:,} rows, {c["pages"]:,} pages). `data/README.md` explains the columns.',
           '- `src/`: each slide as a page of its own (`src/slides/`) and the slides’ words as data (`src/deck.json`).',
           '- `build/build.py` writes `index.html`, `m/index.html` and this README from `src/`; on an unchanged checkout it writes the same bytes. `build/check.py` opens the built pages in a browser and compares every slide with its source page. `build/render.py` draws the pictures under `slides/`.', '',
-          '**What is not here, and why.** The saved copies of the pages themselves: news reports belong to their publishers, so the table gives each page’s address and the fingerprint of the copy that was read. The account as a whole: `data/sentences.tsv` quotes the passage behind each sentence; the full account is not yet published.', '',
+          '**What is not here, and why.** The saved copies of the pages themselves: news reports belong to their publishers, so the tables give each page’s address and the fingerprint of the copy that was read. The account beyond Part 0: Parts 1 to 5, its appendices and its supplement are not yet published; `data/sentences.tsv` quotes the passages the slides rest on.', '',
+          '## The account, Part 0', '',
+          f'The slides were made from a longer written account. Its short part, Part 0, is published here: on the site at {SITE_URL}account/ and as text in `account/PART0.md`. It gives the story in order, what documents establish, what nobody has shown, the open questions, what comes next, and how the account was made.', '',
+          '- `account/facts.tsv`: for each fact number Part 0 cites, the fact, the words of the page it rests on, the page’s address and date, and the time and sha256 of the copy that was read (the columns of `data/sources.tsv`).',
+          '- `account/saved_pages.tsv`: for each saved copy Part 0 or its tables name (the lower-case names such as `ms-gf-…`), its address, when and how it was saved, its size and sha256.',
+          '- `account/tables/`: the six tables Part 0 names (insider forms and trading plans, Super Micro’s sales by country, a complaint’s figures against the forms, Cantor Fitzgerald’s holdings).',
+          '- `build/build.py` also writes the account’s two pages, `account/index.html` and `account/facts.html`, from these files.', '',
           '## How the slides were made', '',
           'They were drafted with AI models from that account, which is tied to saved copies of public documents and press reports. They may be corrected; this repository’s history will show each correction. To report a fault, open an issue here.', '',
           '## What is here', '',
           '- `index.html` and `m/index.html`: the two pages. Each holds the 14 slides as live pages, its stylesheet and its script.',
           '- `slides/`: the 14 slides as pictures, each in a wide and a narrow drawing (shown where scripts are off).',
+          '- `account/`: Part 0 of the account, its facts, saved copies and tables, and its two pages, as above.',
           '- `src/`, `build/`, `data/`, `REPRODUCE.md`: the slides’ source pages, the scripts that build and check the site, and the tables of sources, as above.',
           '- `assets/fonts/`: the typeface files.', '',
           '## Licence', '',
@@ -719,13 +729,17 @@ def main():
              'assets/fonts/OFL-NOTICE.txt': notice}
     for d in ('m', 'assets/fonts'): (TOP / d).mkdir(parents=True, exist_ok=True)
     if font_src: fonts(TOP, set(''.join(texts.values())), font_src)
+    import importlib.util      # the account's pages use the reader's own typefaces, so they come after the typeface files are cut
+    spec = importlib.util.spec_from_file_location('account_pages', TOP / 'build/account.py'); acc = importlib.util.module_from_spec(spec); spec.loader.exec_module(acc)
+    texts.update(acc.pages(TOP, SITE_URL, REPO_URL))
     changed = []
     for rel, txt in texts.items():
         p = TOP / rel
         if not p.exists() or p.read_text(encoding='utf-8') != txt: p.write_text(txt, encoding='utf-8'); changed.append(rel)
     print('slides', len(slides), '| index.html', len(texts['index.html'].encode()), sha(TOP / 'index.html')[:12], '| m/index.html', len(texts['m/index.html'].encode()), sha(TOP / 'm/index.html')[:12],
           '| faces', ', '.join(f'{name} {(TOP / "assets/fonts" / (name + ".woff2")).stat().st_size}' for _, _, name in FACES),
-          '| sentences', c['sentences'], '| facts', c['facts'], '| source rows', c['sources'], '| files rewritten:', ', '.join(changed) or 'none')
+          '| sentences', c['sentences'], '| facts', c['facts'], '| source rows', c['sources'], '| account pages', sum(1 for k in texts if k.startswith('account/')),
+          '| files rewritten:', ', '.join(changed) or 'none')
 
 
 if __name__ == '__main__':

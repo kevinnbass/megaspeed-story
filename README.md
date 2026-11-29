@@ -53,7 +53,16 @@ Every sentence on the slides can be traced from this repository to the page it r
 - `src/`: each slide as a page of its own (`src/slides/`) and the slides’ words as data (`src/deck.json`).
 - `build/build.py` writes `index.html`, `m/index.html` and this README from `src/`; on an unchanged checkout it writes the same bytes. `build/check.py` opens the built pages in a browser and compares every slide with its source page. `build/render.py` draws the pictures under `slides/`.
 
-**What is not here, and why.** The saved copies of the pages themselves: news reports belong to their publishers, so the table gives each page’s address and the fingerprint of the copy that was read. The account as a whole: `data/sentences.tsv` quotes the passage behind each sentence; the full account is not yet published.
+**What is not here, and why.** The saved copies of the pages themselves: news reports belong to their publishers, so the tables give each page’s address and the fingerprint of the copy that was read. The account beyond Part 0: Parts 1 to 5, its appendices and its supplement are not yet published; `data/sentences.tsv` quotes the passages the slides rest on.
+
+## The account, Part 0
+
+The slides were made from a longer written account. Its short part, Part 0, is published here: on the site at https://kevinnbass.github.io/megaspeed-story/account/ and as text in `account/PART0.md`. It gives the story in order, what documents establish, what nobody has shown, the open questions, what comes next, and how the account was made.
+
+- `account/facts.tsv`: for each fact number Part 0 cites, the fact, the words of the page it rests on, the page’s address and date, and the time and sha256 of the copy that was read (the columns of `data/sources.tsv`).
+- `account/saved_pages.tsv`: for each saved copy Part 0 or its tables name (the lower-case names such as `ms-gf-…`), its address, when and how it was saved, its size and sha256.
+- `account/tables/`: the six tables Part 0 names (insider forms and trading plans, Super Micro’s sales by country, a complaint’s figures against the forms, Cantor Fitzgerald’s holdings).
+- `build/build.py` also writes the account’s two pages, `account/index.html` and `account/facts.html`, from these files.
 
 ## How the slides were made
 
@@ -63,6 +72,7 @@ They were drafted with AI models from that account, which is tied to saved copie
 
 - `index.html` and `m/index.html`: the two pages. Each holds the 14 slides as live pages, its stylesheet and its script.
 - `slides/`: the 14 slides as pictures, each in a wide and a narrow drawing (shown where scripts are off).
+- `account/`: Part 0 of the account, its facts, saved copies and tables, and its two pages, as above.
 - `src/`, `build/`, `data/`, `REPRODUCE.md`: the slides’ source pages, the scripts that build and check the site, and the tables of sources, as above.
 - `assets/fonts/`: the typeface files.
 
