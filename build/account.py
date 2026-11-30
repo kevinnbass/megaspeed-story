@@ -155,11 +155,11 @@ def account_page(md, copies, repo, canonical, href=lambda i: f'facts.html#{i}', 
     hint = hint or ('<p class="note">A small number after a passage, like <span class="ex"><span class="n">3</span></span>, counts the numbered '
             'facts behind it: point at it, or tap it, to see them, each linked to its page and the words relied on. A saved copy\'s name, '
             'such as one beginning “ms-”, links to the address the copy was taken from.</p>')
-    out[first:first] = [hint, '\n'.join(toc)]
+    out[first:first] = [hint] + (['\n'.join(toc)] if open_ else [])      # a page with no heading at levels[0] gets no contents box (it would be empty)
     if title is None:
         title = re.sub(r'[*`]', '', heads[0][2]) if heads and heads[0][0] == 1 else 'The account'; title = f'{title}: the account, Part 0'
     body = '\n'.join(out)
-    return doc(title, (bar or top(repo, './')) + '\n' + body, toc=True, canonical=canonical, script=JS if 'class="c"' in body else '')
+    return doc(title, (bar or top(repo, './')) + '\n' + body, toc=open_, canonical=canonical, script=JS if 'class="c"' in body else '')
 
 
 def facts_page(facts, repo, canonical, head='The facts Part 0 cites', bar=None, title=None, what=None, tsv='facts.tsv'):
@@ -266,7 +266,7 @@ def pages(top_dir, site_url, repo_url):
     assert cited <= held, ('fact numbers in PART0.md without a row in facts.tsv', sorted(cited - held)[:5])
     whole = (A / 'ACCOUNT.md').is_file() and (A / 'SUPPLEMENT.md').is_file()
     extra = [('whole/', 'The whole account'), ('supplement/', 'The supplement')] if whole else []
-    out = {'account/index.html': account_page(md, copies, repo_url, site_url + 'account/', bar=top(repo_url, './', extra)),
+    out = {'account/index.html': account_page(md, copies, repo_url, site_url + 'account/', bar=top(repo_url, './', extra), links={} if whole else None),      # with the whole account published, Part 0's note links to it
            'account/facts.html': facts_page([r for r in facts if r['fact_id'] in cited], repo_url, site_url + 'account/facts.html', bar=top(repo_url, 'facts.html', extra))}
     out['account/facts.json'] = facts_json([r for r in facts if r['fact_id'] in cited])
     if whole:      # the whole account and its supplement, each a contents page, a page for each part and its facts split into pages
