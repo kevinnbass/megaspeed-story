@@ -29,6 +29,7 @@ import hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 TOP = Path(__file__).resolve().parent.parent
+WHOLE = (TOP / 'account' / 'ACCOUNT.md').is_file() and (TOP / 'account' / 'SUPPLEMENT.md').is_file()      # the whole account published too (Parts 1 to 5, appendices, supplement)
 SITE_URL = 'https://kevinnbass.github.io/megaspeed-story/'
 REPO_URL = 'https://github.com/kevinnbass/megaspeed-story'
 CC_URL = 'https://creativecommons.org/licenses/by/4.0/'
@@ -552,7 +553,11 @@ ABOUT = [
 def about_html(up=''):
     out = ['<section class="col about"><h2>About these slides</h2>']
     for kind, txt in ABOUT:
-        if kind == 'p': out.append(f'<p>{txt % up if "%saccount/" in txt else txt}</p>')
+        if kind == 'p' and WHOLE and '%saccount/' in txt:
+            txt = txt.replace('The account’s short part, Part 0, is published: <a href="%saccount/">read it</a>.',
+                              'The account is published: <a href="%saccount/">its short part, Part 0</a>, <a href="%saccount/whole/">the whole account</a> (Parts 1 to 5 and two appendices) and <a href="%saccount/supplement/">its supplement</a>.')
+            out.append(f'<p>{txt.replace("%saccount/", up + "account/")}</p>')
+        elif kind == 'p': out.append(f'<p>{txt % up if "%saccount/" in txt else txt}</p>')
         else:
             out.append('<p><b>How to read the marks.</b></p><ul class="marks">'
                        f'<li>{mark(True, False)}<span>A filled mark or a solid line rests on a document or a named statement.</span></li>'
@@ -697,19 +702,27 @@ def readme(slides, c):
           f'- `data/sources.tsv`: for each of those {c["facts"]:,} numbered facts, the words of the page it rests on, the page’s address and date, whether it is a document, a named statement or a press report, and when the copy that was read was saved, with its sha256 ({c["sources"]:,} rows, {c["pages"]:,} pages). `data/README.md` explains the columns.',
           '- `src/`: each slide as a page of its own (`src/slides/`) and the slides’ words as data (`src/deck.json`).',
           '- `build/build.py` writes `index.html`, `m/index.html` and this README from `src/`; on an unchanged checkout it writes the same bytes. `build/check.py` opens the built pages in a browser and compares every slide with its source page. `build/render.py` draws the pictures under `slides/`.', '',
-          '**What is not here, and why.** The saved copies of the pages themselves: news reports belong to their publishers, so the tables give each page’s address and the fingerprint of the copy that was read. The account beyond Part 0: Parts 1 to 5, its appendices and its supplement are not yet published; `data/sentences.tsv` quotes the passages the slides rest on.', '',
+          '**What is not here, and why.** The saved copies of the pages themselves: news reports belong to their publishers, so the tables give each page’s address and the fingerprint of the copy that was read.' + ('' if WHOLE else ' The account beyond Part 0: Parts 1 to 5, its appendices and its supplement are not yet published; `data/sentences.tsv` quotes the passages the slides rest on.'), '',
+          *(['## The account', '',
+            f'The slides were made from a longer written account, published here whole: its short part, Part 0, on the site at {SITE_URL}account/ (text: `account/PART0.md`); the whole account, Part 0 again and then Parts 1 to 5 and two appendices, at {SITE_URL}account/whole/ (text: `account/ACCOUNT.md`); and its supplement, what the pages read last add to Parts 1 to 5, at {SITE_URL}account/supplement/ (text: `account/SUPPLEMENT.md`). Part 0 gives the story in order, what documents establish, what nobody has shown, the open questions, what comes next, and how the account was made; Parts 1 to 5 tell the story in full and take the open questions and the sixteen statements one by one.', '',
+            '- `account/facts.tsv`: for each fact number the account cites, the fact, the words of the page it rests on, the page’s address and date, and the time and sha256 of the copy that was read (the columns of `data/sources.tsv`); `account/supplement_facts.tsv` does the same for the supplement.',
+            '- `account/saved_pages.tsv`: for each saved copy the account or its tables name (the lower-case names such as `ms-gf-…`), its address, when and how it was saved, its size and sha256.',
+            '- `account/tables/`: the six tables the account names (insider forms and trading plans, Super Micro’s sales by country, a complaint’s figures against the forms, Cantor Fitzgerald’s holdings).',
+            '- `build/build.py` also writes the account’s pages from these files: `account/index.html` and `account/facts.html` (Part 0), `account/whole/` and `account/supplement/` (a page for each part, and the facts split into pages by the first part of the fact number).', '']
+            if WHOLE else [
           '## The account, Part 0', '',
           f'The slides were made from a longer written account. Its short part, Part 0, is published here: on the site at {SITE_URL}account/ and as text in `account/PART0.md`. It gives the story in order, what documents establish, what nobody has shown, the open questions, what comes next, and how the account was made.', '',
           '- `account/facts.tsv`: for each fact number Part 0 cites, the fact, the words of the page it rests on, the page’s address and date, and the time and sha256 of the copy that was read (the columns of `data/sources.tsv`).',
           '- `account/saved_pages.tsv`: for each saved copy Part 0 or its tables name (the lower-case names such as `ms-gf-…`), its address, when and how it was saved, its size and sha256.',
           '- `account/tables/`: the six tables Part 0 names (insider forms and trading plans, Super Micro’s sales by country, a complaint’s figures against the forms, Cantor Fitzgerald’s holdings).',
           '- `build/build.py` also writes the account’s two pages, `account/index.html` and `account/facts.html`, from these files.', '',
+          ]),
           '## How the slides were made', '',
           'They were drafted with AI models from that account, which is tied to saved copies of public documents and press reports. They may be corrected; this repository’s history will show each correction. To report a fault, open an issue here.', '',
           '## What is here', '',
           '- `index.html` and `m/index.html`: the two pages. Each holds the 14 slides as live pages, its stylesheet and its script.',
           '- `slides/`: the 14 slides as pictures, each in a wide and a narrow drawing (shown where scripts are off).',
-          '- `account/`: Part 0 of the account, its facts, saved copies and tables, and its two pages, as above.',
+          ('- `account/`: the account (Part 0, the whole account and its supplement), its facts, saved copies and tables, and its pages, as above.' if WHOLE else '- `account/`: Part 0 of the account, its facts, saved copies and tables, and its two pages, as above.'),
           '- `src/`, `build/`, `data/`, `REPRODUCE.md`: the slides’ source pages, the scripts that build and check the site, and the tables of sources, as above.',
           '- `assets/fonts/`: the typeface files.', '',
           '## Licence', '',
@@ -725,7 +738,7 @@ def main():
     notice = ('Inter and Inter Display: Copyright (c) The Inter Project Authors.\n'
               f'Licensed under the SIL Open Font License, Version 1.1 ({OFL_URL}).\n'
               'The .woff2 files here are subsets of those fonts (Latin text, digits and punctuation only).\n')
-    texts = {'index.html': page(slides, False), 'm/index.html': page(slides, True), 'README.md': readme(slides, c), 'LICENSE.md': LICENSE,
+    texts = {'index.html': page(slides, False), 'm/index.html': page(slides, True), 'README.md': readme(slides, c), 'LICENSE.md': LICENSE.replace('`account/facts.tsv` are quoted, briefly, as in `data/sources.tsv`', '`account/facts.tsv` and `account/supplement_facts.tsv` are quoted, briefly, as in `data/sources.tsv`') if WHOLE else LICENSE,
              'assets/fonts/OFL-NOTICE.txt': notice}
     for d in ('m', 'assets/fonts'): (TOP / d).mkdir(parents=True, exist_ok=True)
     if font_src: fonts(TOP, set(''.join(texts.values())), font_src)
@@ -735,7 +748,7 @@ def main():
     changed = []
     for rel, txt in texts.items():
         p = TOP / rel
-        if not p.exists() or p.read_text(encoding='utf-8') != txt: p.write_text(txt, encoding='utf-8'); changed.append(rel)
+        if not p.exists() or p.read_text(encoding='utf-8') != txt: p.parent.mkdir(parents=True, exist_ok=True); p.write_text(txt, encoding='utf-8'); changed.append(rel)
     print('slides', len(slides), '| index.html', len(texts['index.html'].encode()), sha(TOP / 'index.html')[:12], '| m/index.html', len(texts['m/index.html'].encode()), sha(TOP / 'm/index.html')[:12],
           '| faces', ', '.join(f'{name} {(TOP / "assets/fonts" / (name + ".woff2")).stat().st_size}' for _, _, name in FACES),
           '| sentences', c['sentences'], '| facts', c['facts'], '| source rows', c['sources'], '| account pages', sum(1 for k in texts if k.startswith('account/')),

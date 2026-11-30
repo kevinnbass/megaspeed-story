@@ -19,20 +19,30 @@ th{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 td{padding:.5rem .8rem .5rem 0;vertical-align:top;border-bottom:1px solid var(--rule)}
 .note{font-size:.86rem;line-height:1.5;color:var(--mute);background:var(--soft);padding:.75rem 1rem;border-radius:8px}
 .c{cursor:pointer;outline:0;white-space:nowrap}
-.c .n{margin-left:.2em;padding:.12rem .34rem;border:1px solid var(--rule);border-radius:.6rem;background:var(--soft);color:var(--mute);font-size:.62rem;font-weight:600;line-height:1;vertical-align:.5em}
+.c .n,.ex .n{margin-left:.2em;padding:.12rem .34rem;border:1px solid var(--rule);border-radius:.6rem;background:var(--soft);color:var(--mute);font-size:.62rem;font-weight:600;line-height:1;vertical-align:.5em}
 .c:hover .n,.c:focus .n,.c:focus-within .n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.c .pop{display:none;position:absolute;left:0;right:0;z-index:5;margin-top:.35rem;padding:.5rem .75rem;white-space:normal;background:var(--bg);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.16);font:.74rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute)}
-.c:hover .pop,.c:focus .pop,.c:focus-within .pop{display:block}.pop a{margin-right:.8em;white-space:nowrap}
+.c .pop{display:none;position:absolute;left:0;right:0;z-index:5;margin-top:.45rem;padding:.15rem 0;white-space:normal;text-align:left;background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.18);font:.8rem/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--ink);max-height:min(28rem,62vh);overflow:auto;overscroll-behavior:contain}
+.c:hover .pop,.c:focus .pop,.c:focus-within .pop{display:block}
+.pop>a{display:inline-block;margin:.4rem 0 .4rem .85rem;font:.74rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.pop .src{padding:.7rem .95rem .6rem;border-top:1px solid var(--rule)}.pop .src:first-child{border-top:0}
+.pop .sm{font-size:.7rem;letter-spacing:.02em;color:var(--mute);margin:0 0 .3rem}.pop .sf{margin:0 0 .45rem;font-size:.84rem;line-height:1.45}
+.pop blockquote{margin:0 0 .5rem;padding:0 0 0 .75rem;border-left:2px solid var(--rule);font:italic .86rem/1.5 Charter,'Iowan Old Style','Noto Serif',Georgia,serif;color:var(--mute);overflow-wrap:anywhere}
+.pop .sl a{margin-right:1.1rem;font-size:.75rem;white-space:nowrap}td .c .pop{min-width:min(22rem,80vw)}
+@media (max-width:40rem){.c:focus .pop,.c:focus-within .pop{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;max-height:58vh;border-radius:16px 16px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.28);padding-bottom:env(safe-area-inset-bottom)}}
 nav.toc{font-size:.86rem;line-height:1.45;margin:1.4rem 0 2.5rem;padding:1rem 1.1rem;background:var(--soft);border-radius:8px}
 nav.toc strong{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:.5rem}
 nav.toc a{color:inherit;text-decoration:none}nav.toc a:hover{text-decoration:underline}
 nav.toc details{margin:.3rem 0}nav.toc summary{cursor:pointer}nav.toc summary::marker{color:var(--mute)}nav.toc details div{margin:.22rem 0 .22rem 1.1rem;color:var(--mute)}
-.fact{padding:1rem 0 .4rem;border-top:1px solid var(--rule)}.fact:target{background:var(--hit);outline:.6rem solid var(--hit)}
-.fact h3{font-size:1rem;margin:0 0 .3rem}.meta{font-size:.74rem;line-height:1.5;color:var(--mute);margin:0 0 .9rem}.fact ul{list-style:none;padding-left:0}
+.fact{padding:1rem 0 .4rem;border-top:1px solid var(--rule)}.fact:target{background:var(--soft);box-shadow:-.8rem 0 0 var(--soft),.8rem 0 0 var(--soft);border-top-color:transparent}.fact:target h3{color:var(--link)}
+.fact h3{font-size:1rem;margin:0 0 .3rem}.fact blockquote,.fact .meta{overflow-wrap:anywhere}.meta{font-size:.74rem;line-height:1.5;color:var(--mute);margin:0 0 .9rem}.fact ul{list-style:none;padding-left:0}
 @media (min-width:80rem){body.has-toc{margin-left:calc(19rem + max(1rem,(100vw - 62rem)/2 - 1rem))}nav.toc{position:fixed;top:1.25rem;left:1.25rem;width:16.5rem;max-height:calc(100vh - 2.5rem);overflow:auto;margin:0}}
+.pager{display:flex;justify-content:space-between;gap:1rem;font:.84rem/1.4 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;margin:0 0 2.2rem;padding:.7rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pager>span{flex:1 1 0;min-width:0}.pager .mid{flex:none;white-space:nowrap;align-self:center}.c{-webkit-tap-highlight-color:transparent}.pager a{text-decoration:none}.pager a:hover{text-decoration:underline}.pager .mid{color:var(--mute)}.pager span:last-child{text-align:right}
+.parts{list-style:none;padding:0;margin:1rem 0 2.5rem;border-top:1px solid var(--rule)}.parts li{margin:0;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+.parts a{font:600 1.05rem/1.35 system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-decoration:none}.parts .meta{margin:.2rem 0 0}
 @media (max-width:40rem){body{font-size:1rem;padding:1.2rem 1.05rem 4rem}h1{font-size:1.7rem}h2{font-size:1.32rem;margin-top:3rem}}
 @media print{nav.toc,.pop,.top{display:none}body{max-width:none;margin:0}}</style></head><body>
-<div class="top"><a href="../">The 14 slides</a><a href="./">The account, Part 0</a><span>Its facts</span><a href="https://github.com/kevinnbass/megaspeed-story">The repository</a></div>
+<div class="top"><a href="../">The 14 slides</a><a href="./">The account, Part 0</a><span>Its facts</span><a href="whole/">The whole account</a><a href="supplement/">The supplement</a><a href="https://github.com/kevinnbass/megaspeed-story">The repository</a></div>
 <h1>The facts Part 0 cites</h1>
 <p class="note">58 fact numbers, in the order of their numbers. For each: the fact as the account states it, then the words of each page it rests on, the page, and when the copy that was read was saved, with the start of its SHA-256 (the whole value is in facts.tsv). A fact resting on several pages has several entries.</p>
 <div class="fact" id="G2-4-7"><h3>G2-4-7</h3><p class="meta">unnamed</p><p>Reuters reported, citing an unnamed law-enforcement official familiar with the briefings, that the FBI gave Nvidia leadership at least two defensive briefings about Chinese espionage tactics.</p><ul>
