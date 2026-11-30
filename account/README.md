@@ -11,7 +11,7 @@ as pages: Part 0 (`index.html`), the whole account (`whole/`) and the supplement
 | `ACCOUNT.md` | the whole account: Part 0, Parts 1 to 5 and the two appendices, word for word as they stood on November 29, 2026, with Appendix B rewritten to point into this repository |
 | `SUPPLEMENT.md` | the supplement: what the pages read last add to Parts 1 to 5, grouped by period and topic; its opening note says how it was checked |
 | `facts.tsv` | 6,672 rows for the 3,606 fact numbers the account cites: the fact, the page's words, address and date, the saved copy's time, size and SHA-256 (the columns of `data/sources.tsv`) |
-| `supplement_facts.tsv` | 30,044 rows for the 23,130 fact numbers the supplement cites, in the same columns |
+| `supplement_facts.tsv` | 30,267 rows for the 23,289 fact numbers the supplement cites, in the same columns |
 | `saved_pages.tsv` | 528 saved copies named in the account or the supplement (79) or in the tables: address, when and how saved, size, SHA-256 |
 | `tables/sec_sweep_insiders.tsv` | every line of the 25 insider forms filed from August 1 to November 23, 2026 (0.2, point 5) |
 | `tables/nvda_insider_forms_all.tsv` | every line of the 433 ownership forms from January 2023 to November 23, 2026 (0.2, point 20) |
