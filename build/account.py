@@ -177,7 +177,7 @@ def facts_page(facts, repo, canonical, head='The facts Part 0 cites', bar=None, 
             saved = ' · copy saved ' + e(r['copy_saved_utc']) if r['copy_saved_utc'] else ''
             fp = ' · sha256 ' + e(r['copy_sha256'][:12]) if r['copy_sha256'] else ''
             out.append(f'<li><blockquote>{e(shown(r["page_words"]))}</blockquote><p class="meta">{e(r["site"])} · '
-                       f'<a href="{e(r["address"])}" rel="noreferrer">{e(r["address"][:96])}</a>{saved}{fp}</p></li>')
+                       f'<a href="{e(r["address"])}" rel="noreferrer">{e(r["address"][:96]) + ("…" if len(r["address"]) > 96 else "")}</a>{saved}{fp}</p></li>')      # a shortened address says so
         out.append('</ul></div>')
     return doc(title or 'The facts Part 0 cites: the account, Part 0', '\n'.join(out), canonical=canonical)
 
